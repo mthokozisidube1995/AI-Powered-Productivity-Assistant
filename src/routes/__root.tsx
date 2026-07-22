@@ -84,21 +84,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AI Workplace Productivity Assistant" },
+      { title: "Dashboard — AI Workplace Productivity Assistant" },
       {
         name: "description",
         content:
-          "Automate emails, meeting notes, planning, and research with an AI-powered workplace assistant.",
+          "Your AI workspace: generate emails, summarize meetings, plan tasks, research topics, and chat with an assistant.",
       },
       { name: "author", content: "Workplace AI" },
-      { property: "og:title", content: "AI Workplace Productivity Assistant" },
+      { property: "og:title", content: "Dashboard — AI Workplace Productivity Assistant" },
       {
         property: "og:description",
         content:
-          "Your AI coworker for emails, meeting summaries, task planning, and research.",
+          "Your AI workspace: generate emails, summarize meetings, plan tasks, research topics, and chat with an assistant.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Dashboard — AI Workplace Productivity Assistant" },
+      { name: "twitter:description", content: "Your AI workspace: generate emails, summarize meetings, plan tasks, research topics, and chat with an assistant." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/06ce2d5e-0217-4ef3-b9dd-5c20881e04f8" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/06ce2d5e-0217-4ef3-b9dd-5c20881e04f8" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

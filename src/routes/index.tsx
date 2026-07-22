@@ -18,11 +18,11 @@ export const Route = createFileRoute("/")({
         content:
           "Your AI workspace: generate emails, summarize meetings, plan tasks, research topics, and chat with an assistant.",
       },
-      { property: "og:title", content: "AI Workplace Productivity Assistant" },
+      { property: "og:title", content: "Dashboard — AI Workplace Productivity Assistant" },
       {
         property: "og:description",
         content:
-          "Automate emails, meeting notes, planning, and research in one AI-powered workspace.",
+          "Your AI workspace: generate emails, summarize meetings, plan tasks, research topics, and chat with an assistant.",
       },
     ],
   }),
