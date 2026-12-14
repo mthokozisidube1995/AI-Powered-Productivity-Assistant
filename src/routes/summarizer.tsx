@@ -24,6 +24,13 @@ export const Route = createFileRoute("/summarizer")({
         property: "og:description",
         content: "Extract key points, decisions, and action items from meetings.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Meeting Notes Summarizer — Workplace AI" },
+      {
+        name: "twitter:description",
+        content: "Turn meeting notes into key points, decisions, and action items.",
+      },
     ],
   }),
   component: SummarizerPage,
@@ -55,7 +62,7 @@ function SummarizerPage() {
 
       <form
         onSubmit={onSubmit}
-        className="grid gap-4 rounded-xl border bg-card p-6 shadow-soft"
+        className="grid max-w-4xl gap-5 rounded-lg border border-border/80 bg-card p-5 sm:p-7"
       >
         <div className="grid gap-2">
           <Label htmlFor="notes">Paste your meeting notes</Label>

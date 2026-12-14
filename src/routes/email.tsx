@@ -31,6 +31,13 @@ export const Route = createFileRoute("/email")({
         property: "og:description",
         content: "AI-drafted emails with the right tone for any audience.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Smart Email Generator — Workplace AI" },
+      {
+        name: "twitter:description",
+        content: "Generate polished professional emails for any audience.",
+      },
     ],
   }),
   component: EmailPage,
@@ -67,7 +74,7 @@ function EmailPage() {
 
       <form
         onSubmit={onSubmit}
-        className="grid gap-5 rounded-xl border bg-card p-6 shadow-soft"
+        className="grid max-w-4xl gap-5 rounded-lg border border-border/80 bg-card p-5 sm:p-7"
       >
         <div className="grid gap-2">
           <Label htmlFor="context">What should the email say?</Label>

@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Sparkles } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -98,11 +99,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Your AI workspace: generate emails, summarize meetings, plan tasks, research topics, and chat with an assistant.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Dashboard — AI Workplace Productivity Assistant" },
       { name: "twitter:description", content: "Your AI workspace: generate emails, summarize meetings, plan tasks, research topics, and chat with an assistant." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/06ce2d5e-0217-4ef3-b9dd-5c20881e04f8" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/06ce2d5e-0217-4ef3-b9dd-5c20881e04f8" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -137,15 +136,18 @@ function RootComponent() {
       <SidebarProvider>
         <div className="flex min-h-screen w-full bg-background">
           <AppSidebar />
-          <SidebarInset className="flex flex-1 flex-col">
-            <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur">
+          <SidebarInset className="flex flex-1 flex-col bg-background">
+            <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-3 border-b border-border/80 bg-background/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
               <SidebarTrigger />
-              <div className="text-sm font-medium text-muted-foreground">
+              <div className="flex items-center gap-2 font-display text-lg text-foreground">
+                <span className="grid h-7 w-7 place-items-center rounded-md bg-highlight text-highlight-foreground">
+                  <Sparkles className="h-4 w-4" />
+                </span>
                 Workplace AI
               </div>
             </header>
             <main className="flex-1 overflow-y-auto">
-              <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+              <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
                 <Outlet />
               </div>
             </main>

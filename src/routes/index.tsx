@@ -24,6 +24,14 @@ export const Route = createFileRoute("/")({
         content:
           "Your AI workspace: generate emails, summarize meetings, plan tasks, research topics, and chat with an assistant.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Dashboard — AI Workplace Productivity Assistant" },
+      {
+        name: "twitter:description",
+        content:
+          "Your AI workspace: generate emails, summarize meetings, plan tasks, research topics, and chat with an assistant.",
+      },
     ],
   }),
   component: Dashboard,
@@ -35,85 +43,91 @@ const features = [
     description: "Draft emails with the right tone for any audience.",
     icon: Mail,
     href: "/email",
-    accent: "from-blue-500/20 to-indigo-500/20",
+    surface: "bg-primary/10 text-primary",
   },
   {
     title: "Meeting Notes Summarizer",
     description: "Turn long notes into key points, decisions, and actions.",
     icon: FileText,
     href: "/summarizer",
-    accent: "from-emerald-500/20 to-teal-500/20",
+    surface: "bg-highlight text-highlight-foreground",
   },
   {
     title: "AI Task Planner",
     description: "Prioritize tasks and build a time-blocked schedule.",
     icon: CalendarCheck,
     href: "/planner",
-    accent: "from-orange-500/20 to-amber-500/20",
+    surface: "bg-secondary text-secondary-foreground",
   },
   {
     title: "AI Research Assistant",
     description: "Summarize articles and extract key insights.",
     icon: BookOpen,
     href: "/research",
-    accent: "from-fuchsia-500/20 to-pink-500/20",
+    surface: "bg-muted text-muted-foreground",
   },
   {
     title: "AI Chatbot",
     description: "Chat with your always-on virtual coworker.",
     icon: MessageSquare,
     href: "/chat",
-    accent: "from-violet-500/20 to-purple-500/20",
+    surface: "bg-accent text-accent-foreground",
   },
 ] as const;
 
 function Dashboard() {
   return (
-    <div>
-      <section className="relative overflow-hidden rounded-2xl border bg-gradient-subtle p-8 shadow-soft">
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-gradient-primary opacity-20 blur-3xl" />
-        <div className="relative">
-          <div className="inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
+    <div className="space-y-10">
+      <section className="border-b border-border/80 pb-8 sm:pb-10">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-full bg-highlight/45 px-3 py-1.5 text-xs font-semibold text-highlight-foreground">
+            <Sparkles className="h-3.5 w-3.5" />
             Powered by Lovable AI
           </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
             Your AI Workplace Assistant
           </h1>
-          <p className="mt-3 max-w-2xl text-base text-muted-foreground">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Automate the busywork of your day — write emails, summarize
             meetings, plan tasks, and research topics. All in one place.
           </p>
         </div>
       </section>
 
-      <section className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section>
+        <div className="mb-4 flex items-end justify-between gap-4 border-b border-border/70 pb-3">
+          <h2 className="font-display text-2xl font-semibold text-foreground">
+            Workspace tools
+          </h2>
+          <span className="text-xs font-semibold uppercase text-muted-foreground">
+            05 tools
+          </span>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((f) => (
           <Link
             key={f.href}
             to={f.href}
-            className="group relative overflow-hidden rounded-xl border bg-card p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant"
+            className="group flex min-h-48 flex-col rounded-lg border border-border/80 bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div
-              className={`absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br ${f.accent} opacity-60 blur-2xl transition-opacity group-hover:opacity-100`}
-            />
-            <div className="relative">
-              <div className="grid h-11 w-11 place-items-center rounded-lg bg-gradient-primary shadow-elegant">
-                <f.icon className="h-5 w-5 text-primary-foreground" />
+            <div className="flex items-center justify-between">
+              <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-md ${f.surface}`}>
+                <f.icon className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 text-base font-semibold text-foreground">
-                {f.title}
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {f.description}
-              </p>
-              <div className="mt-4 flex items-center gap-1 text-sm font-medium text-primary">
-                Open
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </div>
+              <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
             </div>
+            <h3 className="mt-5 text-base font-semibold text-foreground">
+              {f.title}
+            </h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              {f.description}
+            </p>
+            <span className="mt-auto pt-4 text-xs font-semibold uppercase text-primary">
+              Open tool
+            </span>
           </Link>
         ))}
+        </div>
       </section>
     </div>
   );
