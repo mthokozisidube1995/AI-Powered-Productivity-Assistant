@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Keep product tools as TanStack file routes and pure reusable logic in `src/lib`; leave generated `src/routeTree.gen.ts` to the router so route inference stays consistent.

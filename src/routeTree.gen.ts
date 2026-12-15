@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SummarizerRouteImport } from './routes/summarizer'
+import { Route as SocialLinksRouteImport } from './routes/social-links'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as EmailRouteImport } from './routes/email'
@@ -19,6 +20,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const SummarizerRoute = SummarizerRouteImport.update({
   id: '/summarizer',
   path: '/summarizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SocialLinksRoute = SocialLinksRouteImport.update({
+  id: '/social-links',
+  path: '/social-links',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResearchRoute = ResearchRouteImport.update({
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/email': typeof EmailRoute
   '/planner': typeof PlannerRoute
   '/research': typeof ResearchRoute
+  '/social-links': typeof SocialLinksRoute
   '/summarizer': typeof SummarizerRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/email': typeof EmailRoute
   '/planner': typeof PlannerRoute
   '/research': typeof ResearchRoute
+  '/social-links': typeof SocialLinksRoute
   '/summarizer': typeof SummarizerRoute
 }
 export interface FileRoutesById {
@@ -70,13 +78,28 @@ export interface FileRoutesById {
   '/email': typeof EmailRoute
   '/planner': typeof PlannerRoute
   '/research': typeof ResearchRoute
+  '/social-links': typeof SocialLinksRoute
   '/summarizer': typeof SummarizerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/chat' | '/email' | '/planner' | '/research' | '/summarizer'
+  fullPaths:
+    | '/'
+    | '/chat'
+    | '/email'
+    | '/planner'
+    | '/research'
+    | '/social-links'
+    | '/summarizer'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/chat' | '/email' | '/planner' | '/research' | '/summarizer'
+  to:
+    | '/'
+    | '/chat'
+    | '/email'
+    | '/planner'
+    | '/research'
+    | '/social-links'
+    | '/summarizer'
   id:
     | '__root__'
     | '/'
@@ -84,6 +107,7 @@ export interface FileRouteTypes {
     | '/email'
     | '/planner'
     | '/research'
+    | '/social-links'
     | '/summarizer'
   fileRoutesById: FileRoutesById
 }
@@ -93,6 +117,7 @@ export interface RootRouteChildren {
   EmailRoute: typeof EmailRoute
   PlannerRoute: typeof PlannerRoute
   ResearchRoute: typeof ResearchRoute
+  SocialLinksRoute: typeof SocialLinksRoute
   SummarizerRoute: typeof SummarizerRoute
 }
 
@@ -103,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/summarizer'
       fullPath: '/summarizer'
       preLoaderRoute: typeof SummarizerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/social-links': {
+      id: '/social-links'
+      path: '/social-links'
+      fullPath: '/social-links'
+      preLoaderRoute: typeof SocialLinksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/research': {
@@ -149,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   EmailRoute: EmailRoute,
   PlannerRoute: PlannerRoute,
   ResearchRoute: ResearchRoute,
+  SocialLinksRoute: SocialLinksRoute,
   SummarizerRoute: SummarizerRoute,
 }
 export const routeTree = rootRouteImport

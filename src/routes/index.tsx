@@ -5,6 +5,7 @@ import {
   CalendarCheck,
   BookOpen,
   MessageSquare,
+  Share2,
   Sparkles,
   ArrowRight,
 } from "lucide-react";
@@ -73,6 +74,13 @@ const features = [
     href: "/chat",
     surface: "bg-accent text-accent-foreground",
   },
+  {
+    title: "Social Links Hub",
+    description: "Create and share profile links for your social accounts.",
+    icon: Share2,
+    href: "/social-links",
+    surface: "bg-primary/10 text-primary",
+  },
 ] as const;
 
 function Dashboard() {
@@ -100,7 +108,7 @@ function Dashboard() {
             Workspace tools
           </h2>
           <span className="text-xs font-semibold uppercase text-muted-foreground">
-            05 tools
+            {String(features.length).padStart(2, "0")} tools
           </span>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

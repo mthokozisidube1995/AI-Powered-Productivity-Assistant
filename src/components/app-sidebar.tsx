@@ -6,6 +6,7 @@ import {
   CalendarCheck,
   BookOpen,
   MessageSquare,
+  Share2,
   Sparkles,
 } from "lucide-react";
 
@@ -29,6 +30,7 @@ const items = [
   { title: "Task Planner", url: "/planner", icon: CalendarCheck },
   { title: "Research Assistant", url: "/research", icon: BookOpen },
   { title: "AI Chatbot", url: "/chat", icon: MessageSquare },
+  { title: "Social Links", url: "/social-links", icon: Share2 },
 ] as const;
 
 export function AppSidebar() {
