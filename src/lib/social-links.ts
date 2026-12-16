@@ -39,6 +39,14 @@ export const SOCIAL_PLATFORMS = [
     usernameBase: "https://www.tiktok.com/@",
     placeholder: "@yourname",
   },
+  {
+    id: "youtube",
+    label: "YouTube",
+    canonicalHost: "www.youtube.com",
+    domains: ["youtube.com", "m.youtube.com"],
+    usernameBase: "https://www.youtube.com/@",
+    placeholder: "@yourchannel",
+  },
 ] as const;
 
 export type SocialPlatformId = (typeof SOCIAL_PLATFORMS)[number]["id"];

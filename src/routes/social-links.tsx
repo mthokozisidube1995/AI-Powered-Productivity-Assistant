@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Share2,
   Twitter,
+  Youtube,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/social-links")({
       {
         name: "description",
         content:
-          "Create, preview, and copy your Instagram, LinkedIn, Facebook, X, and TikTok profile links.",
+          "Create, preview, and copy your Instagram, LinkedIn, Facebook, X, TikTok, and YouTube profile links.",
       },
       { property: "og:title", content: "Social Links Hub" },
       {
@@ -56,6 +57,7 @@ const platformIcons = {
   facebook: Facebook,
   x: Twitter,
   tiktok: Music2,
+  youtube: Youtube,
 } satisfies Record<SocialPlatformId, typeof Instagram>;
 
 const emptyValues: Record<SocialPlatformId, string> = {
@@ -64,6 +66,7 @@ const emptyValues: Record<SocialPlatformId, string> = {
   facebook: "",
   x: "",
   tiktok: "",
+  youtube: "",
 };
 
 function SocialLinksPage() {
@@ -71,10 +74,10 @@ function SocialLinksPage() {
   const [copiedPlatform, setCopiedPlatform] = useState<SocialPlatformId | null>(
     null,
   );
-  const links = SOCIAL_PLATFORMS.map((platform) => ({
-    ...platform,
-    url: buildSocialProfileUrl(platform.id, values[platform.id]),
-  })).filter((platform) => platform.url !== null);
+  const links = SOCIAL_PLATFORMS.flatMap((platform) => {
+    const url = buildSocialProfileUrl(platform.id, values[platform.id]);
+    return url ? [{ ...platform, url }] : [];
+  });
   const hasInput = SOCIAL_PLATFORMS.some(
     (platform) => values[platform.id].trim().length > 0,
   );
