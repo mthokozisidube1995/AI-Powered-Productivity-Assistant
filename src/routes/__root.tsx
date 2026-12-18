@@ -147,7 +147,7 @@ function RootComponent() {
               </div>
             </header>
             <main className="flex-1 overflow-y-auto">
-              <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
+              <div className="app-content-motion mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
                 <Outlet />
               </div>
             </main>

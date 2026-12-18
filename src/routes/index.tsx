@@ -116,10 +116,10 @@ function Dashboard() {
           <Link
             key={f.href}
             to={f.href}
-            className="group flex min-h-48 flex-col rounded-lg border border-border/80 bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="dashboard-tool-card group flex min-h-48 flex-col rounded-lg border border-border/80 bg-card p-5 motion-safe:transition-all motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.99] hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="flex items-center justify-between">
-              <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-md ${f.surface}`}>
+              <div className={`tool-icon grid h-11 w-11 shrink-0 place-items-center rounded-md ${f.surface}`}>
                 <f.icon className="h-5 w-5" />
               </div>
               <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />

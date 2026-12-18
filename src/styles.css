@@ -133,3 +133,52 @@
     color: var(--highlight-foreground);
   }
 }
+
+@keyframes gentle-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.65rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-content-motion > * {
+    animation: gentle-page-enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .dashboard-tool-card {
+    animation: gentle-page-enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .dashboard-tool-card:nth-child(2) {
+    animation-delay: 45ms;
+  }
+
+  .dashboard-tool-card:nth-child(3) {
+    animation-delay: 90ms;
+  }
+
+  .dashboard-tool-card:nth-child(4) {
+    animation-delay: 135ms;
+  }
+
+  .dashboard-tool-card:nth-child(5) {
+    animation-delay: 180ms;
+  }
+
+  .dashboard-tool-card:nth-child(6) {
+    animation-delay: 225ms;
+  }
+
+  .dashboard-tool-card .tool-icon {
+    transition: transform 180ms ease;
+  }
+
+  .dashboard-tool-card:hover .tool-icon {
+    transform: rotate(-4deg) scale(1.04);
+  }
+}
